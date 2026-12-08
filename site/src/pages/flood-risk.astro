@@ -7,7 +7,7 @@ const link =
 <Base
   title="Leaves.PH · does less canopy mean more flooding?"
   pathname="/flood-risk"
-  description="Does cutting trees flood a barangay? We tested it across Metro Manila using observed July 2025 radar flooding. Low ground and concrete drive flooding, not a lack of trees."
+  description="A barangay-by-barangay comparison of tree cover and the standing water Sentinel-1 saw during the July 2025 Metro Manila flood. One event shows associations, not causes."
 >
   <div id="fl-root" data-lang="en">
   <article class="max-w-prose mx-auto px-5 sm:px-8 pt-12 pb-16 text-ink-700 leading-[1.7]">
@@ -25,16 +25,12 @@ const link =
     <h1 data-tl class="font-display font-medium tracking-tight text-ink-900 mb-3" style="font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.05;">Bumabaha ba ang barangay dahil sa nawalang puno?</h1>
 
     <p data-en class="text-sm text-ink-500 mb-6 max-w-narrow">
-      A fair question, and a tempting story: less canopy, more runoff, more flooding. So we tested it. We laid the
-      <a href="/" class={link}>per-barangay canopy</a> series next to how much of each Metro Manila barangay the radar
-      actually saw under water in the July 2025 monsoon flood, and asked what really predicts where it flooded. The
-      answer is honest and a little against the grain.
+      We compared the <a href="/" class={link}>tree canopy in each barangay</a> with the share of land where radar
+      detected standing water during the July 2025 Metro Manila flood. This is a comparison of patterns from one event.
     </p>
     <p data-tl class="text-sm text-ink-500 mb-6 max-w-narrow">
-      Patas na tanong, at kaakit-akit na kuwento: kaunting puno, mas maraming tubig, mas maraming baha. Kaya sinubok
-      namin. Pinagtabi namin ang <a href="/" class={link}>canopy kada barangay</a> at kung gaano kalaki ng bawat
-      barangay sa Metro Manila ang nakitang lubog ng radar noong baha ng Hulyo 2025, at tinanong kung ano talaga ang
-      humuhula kung saan bumaha. Tapat ang sagot, at bahagyang salungat sa inaasahan.
+      Inihambing namin ang <a href="/" class={link}>lawak ng takip ng mga puno sa bawat barangay</a> sa bahagi ng
+      lupang nakitang lubog ng radar noong baha ng Hulyo 2025 sa Metro Manila. Iisang pangyayari ang sakop ng paghahambing.
     </p>
 
     <hr class="rule" />
@@ -64,17 +60,17 @@ const link =
     <hr class="rule" />
 
     <!-- ── what actually predicts flooding (diverging bars from JSON) ────── -->
-    <h2 class="font-display text-2xl text-ink-900 mt-8 mb-3" data-en>So what does flood a barangay?</h2>
-    <h2 class="font-display text-2xl text-ink-900 mt-8 mb-3" data-tl>Ano nga ba ang nagpapabaha sa barangay?</h2>
+    <h2 class="font-display text-2xl text-ink-900 mt-8 mb-3" data-en>What was linked to the flooding radar saw?</h2>
+    <h2 class="font-display text-2xl text-ink-900 mt-8 mb-3" data-tl>Ano ang may ugnayan sa bahang nakita ng radar?</h2>
     <p class="text-sm text-ink-500 mb-4" data-en>
-      Each bar shows how much one thing pushed flooding up or down across the {""}
-      <span id="nb-barangays">&mdash;</span> barangays, after taking the others into account. Bars to the left made
-      flooding less likely, bars to the right more likely. Tree cover is the short one.
+      The bars compare the radar readings across <span id="nb-barangays">&mdash;</span> barangays, taking the other
+      factors into account. Left means less water detected; right means more. The bars do not show cause and effect.
     </p>
     <p class="text-sm text-ink-500 mb-4" data-tl>
-      Ipinapakita ng bawat bar kung gaano nito itinaas o ibinaba ang baha sa {""}
-      <span id="nb-barangays-tl">&mdash;</span> barangay, matapos isaalang-alang ang iba. Ang nasa kaliwa ay
-      nagpapababa ng baha, ang nasa kanan ay nagtataas. Maikli ang sa puno.
+      Inihahambing ng mga bar ang nakita ng radar sa <span id="nb-barangays-tl">&mdash;</span> barangay, habang
+      isinasaalang-alang ang ibang salik. Mas kaunting tubig ang nakita sa kaliwa at mas marami sa kanan.
+      Hindi ipinapakita ng mga bar ang sanhi at bunga.
+    </p>
     </p>
 
     <div class="border border-ink-300/50 bg-paper p-4 sm:p-5">
@@ -95,8 +91,8 @@ const link =
         <p class="text-lg text-ink-900 tabular-nums" id="kpi-checked">&mdash;</p>
       </div>
       <div class="bg-paper p-3">
-        <p class="text-[10px] uppercase tracking-[0.1em] text-ink-500" data-en>flooded in July 2025</p>
-        <p class="text-[10px] uppercase tracking-[0.1em] text-ink-500" data-tl>binaha noong Hulyo 2025</p>
+        <p class="text-[10px] uppercase tracking-[0.1em] text-ink-500" data-en>flooding seen by radar</p>
+        <p class="text-[10px] uppercase tracking-[0.1em] text-ink-500" data-tl>may bahang nakita ng radar</p>
         <p class="text-lg text-ink-900 tabular-nums" id="kpi-flooded">&mdash;</p>
       </div>
       <div class="bg-paper p-3">
@@ -105,8 +101,8 @@ const link =
         <p class="text-lg text-ink-900 tabular-nums" id="kpi-priority">&mdash;</p>
       </div>
       <div class="bg-paper p-3">
-        <p class="text-[10px] uppercase tracking-[0.1em] text-ink-500" data-en>tree cover's effect</p>
-        <p class="text-[10px] uppercase tracking-[0.1em] text-ink-500" data-tl>epekto ng puno</p>
+        <p class="text-[10px] uppercase tracking-[0.1em] text-ink-500" data-en>tree cover link</p>
+        <p class="text-[10px] uppercase tracking-[0.1em] text-ink-500" data-tl>ugnayan sa dami ng puno</p>
         <p class="text-lg text-ink-900" id="kpi-effect">&mdash;</p>
       </div>
     </div>
@@ -120,12 +116,11 @@ const link =
     <h2 class="font-display text-2xl text-ink-900 mt-8 mb-3" data-tl>Saan nakakita ng tubig ang radar</h2>
     <p class="text-sm text-ink-500 mb-3" data-en>
       Each shape is one barangay, shaded by how much of it the radar saw underwater on 2025-07-23. The outlined
-      barangays are the ones to watch: they flooded and have few trees. Tap any barangay for its numbers.
+      barangays are where radar detected flooding and tree cover was low. Tap any barangay for its numbers.
     </p>
     <p class="text-sm text-ink-500 mb-3" data-tl>
-      Bawat hugis ay isang barangay, kulay ayon sa kung gaano kalaki nito ang nakitang lubog ng radar noong
-      2025-07-23. Ang may guhit-hangganan ang dapat bantayan: binaha at kulang sa puno. Pindutin ang alinmang
-      barangay para sa mga numero.
+      Bawat hugis ay isang barangay, kulay ayon sa bahaging nakitang lubog ng radar noong 2025-07-23.
+      Naka-outline ang mga barangay na may bahang nakita ng radar at kakaunti ang puno. Pindutin ang barangay para sa mga numero.
     </p>
 
     <div class="relative w-full border border-ink-900" style="height: clamp(380px, 60vh, 560px);">
@@ -160,17 +155,16 @@ const link =
     <hr class="rule" />
 
     <!-- ── priority list ────────────────────────────────────────────────── -->
-    <h2 class="font-display text-2xl text-ink-900 mt-8 mb-3" data-en>Where to act first</h2>
-    <h2 class="font-display text-2xl text-ink-900 mt-8 mb-3" data-tl>Saan unang kumilos</h2>
+    <h2 class="font-display text-2xl text-ink-900 mt-8 mb-3" data-en>Where observed flooding and low tree cover overlap</h2>
+    <h2 class="font-display text-2xl text-ink-900 mt-8 mb-3" data-tl>Kung saan may nakitang baha at kakaunti ang puno</h2>
     <p class="text-sm text-ink-500 mb-4" data-en>
-      The useful list: barangays that both flooded and have few trees. Planting trees will not stop the flood, but these
-      are the places where fixing drainage and planting trees both make sense, and where a tree-cutting permit deserves a
-      closer look. It is a list of where two problems overlap, not proof that trees stop floods.
+      These barangays are worth a closer look because both conditions were observed. This list does not tell us
+      what caused the flooding or whether planting trees would reduce it.
     </p>
     <p class="text-sm text-ink-500 mb-4" data-tl>
-      Ang kapaki-pakinabang na listahan: mga barangay na binaha at kulang sa puno. Hindi mapipigil ng pagtatanim ang
-      baha, ngunit dito may saysay ang sabayang pag-aayos ng drainage at pagtatanim, at dito dapat suriing mabuti ang
-      permiso sa pagputol ng puno. Listahan ito ng pagsasanib ng dalawang problema, hindi patunay na pinipigil ng puno ang baha.
+      Makabubuting suriin ang mga barangay na ito dahil parehong naobserbahan ang dalawang kondisyon.
+      Hindi sinasabi ng listahang ito kung ano ang sanhi ng baha o kung mababawasan ito sa pagtatanim ng puno.
+    </p>
     </p>
 
     <div class="overflow-x-auto -mx-5 px-5 sm:mx-0 sm:px-0">
@@ -179,7 +173,7 @@ const link =
         <tr class="text-left font-mono text-[11px] uppercase tracking-[0.1em] text-sepia-500">
           <th class="px-2 py-2 border-b border-ink-300/30 w-8">#</th>
           <th class="px-2 py-2 border-b border-ink-300/30"><span data-en>barangay</span><span data-tl>barangay</span></th>
-          <th class="px-2 py-2 border-b border-ink-300/30 text-right"><span data-en>flooded %</span><span data-tl>binaha %</span></th>
+          <th class="px-2 py-2 border-b border-ink-300/30 text-right"><span data-en>radar-detected %</span><span data-tl>nakita ng radar %</span></th>
           <th class="px-2 py-2 border-b border-ink-300/30 text-right"><span data-en>canopy %</span><span data-tl>canopy %</span></th>
         </tr>
       </thead>
@@ -188,15 +182,15 @@ const link =
     </div>
     <p class="font-mono text-[11px] text-ink-500 mt-2" id="fl-priority-note">&nbsp;</p>
 
-    <h3 class="font-display text-xl text-ink-900 mt-8 mb-3" data-en>Most flood-exposed barangays</h3>
-    <h3 class="font-display text-xl text-ink-900 mt-8 mb-3" data-tl>Pinaka-binahang barangay</h3>
+    <h3 class="font-display text-xl text-ink-900 mt-8 mb-3" data-en>Where radar detected the most flooding</h3>
+    <h3 class="font-display text-xl text-ink-900 mt-8 mb-3" data-tl>Kung saan pinakamaraming baha ang nakita ng radar</h3>
     <p class="text-sm text-ink-500 mb-4" data-en>
-      The barangays where the radar saw the most water, regardless of canopy. Notice many are not tree-poor: open,
-      low-lying ground is what the radar reads best, which is exactly why a raw canopy correlation misleads.
+      This ranking uses what radar saw, regardless of tree cover. Radar picks up standing water better in open areas,
+      so the ranking is not a complete account of which barangays flooded most.
     </p>
     <p class="text-sm text-ink-500 mb-4" data-tl>
-      Ang mga barangay kung saan pinakamaraming tubig ang nakita ng radar, anuman ang canopy. Marami ang hindi kulang sa
-      puno: bukas at mababang lupa ang pinakamadaling mabasa ng radar, kaya nga nakakalito ang hilaw na ugnayan ng canopy.
+      Batay ang ranggo sa nakita ng radar, gaano man karami ang puno. Mas madaling makita ng radar ang baha sa mga bukas
+      na lugar, kaya hindi kumpleto ang ranggong ito bilang talaan ng mga barangay na pinakabinaha.
     </p>
     <div class="overflow-x-auto -mx-5 px-5 sm:mx-0 sm:px-0">
     <table class="w-full text-sm border border-ink-300/40">
@@ -204,7 +198,7 @@ const link =
         <tr class="text-left font-mono text-[11px] uppercase tracking-[0.1em] text-sepia-500">
           <th class="px-2 py-2 border-b border-ink-300/30 w-8">#</th>
           <th class="px-2 py-2 border-b border-ink-300/30"><span data-en>barangay</span><span data-tl>barangay</span></th>
-          <th class="px-2 py-2 border-b border-ink-300/30 text-right"><span data-en>flooded %</span><span data-tl>binaha %</span></th>
+          <th class="px-2 py-2 border-b border-ink-300/30 text-right"><span data-en>radar-detected %</span><span data-tl>nakita ng radar %</span></th>
           <th class="px-2 py-2 border-b border-ink-300/30 text-right"><span data-en>canopy %</span><span data-tl>canopy %</span></th>
           <th class="px-2 py-2 border-b border-ink-300/30 text-right"><span data-en>low ground</span><span data-tl>lapit-tubig</span></th>
         </tr>
@@ -224,15 +218,13 @@ const link =
         <p class="kicker text-ink-500 mb-2" data-tl>Kaya nito</p>
         <ul data-en class="list-disc pl-5 space-y-1 text-sm">
           <li>Show where radar saw standing water in one severe Metro Manila flood, by barangay.</li>
-          <li>Test the trees-and-flooding link properly, after accounting for low ground, concrete, and distance to water.</li>
-          <li>Point to the barangays that both flooded and have few trees, for combined drainage and tree-planting work.</li>
-          <li>Show that the simple "fewer trees, more floods" link actually runs backwards here, and why.</li>
+          <li>Compare where radar saw flooding with tree cover, accounting for terrain, built-up share, and distance to water.</li>
+          <li>Flag places where detected flooding and low tree cover overlap for further review.</li>
         </ul>
         <ul data-tl class="list-disc pl-5 space-y-1 text-sm">
           <li>Ipakita kung saan nakakita ng tubig ang radar sa isang malubhang baha sa Metro Manila, kada barangay.</li>
-          <li>Subukin nang tama ang ugnayan ng canopy at baha, habang nakapirmi ang mababang lupa, gusali, at layo sa tubig.</li>
-          <li>Tukuyin ang mga barangay na binaha at kulang sa puno, para sa sabayang drainage at pagtatanim.</li>
-          <li>Ipakita na baligtad ang hilaw na ugnayan ng canopy dito, at kung bakit.</li>
+          <li>Ihambing ang bahang nakita ng radar sa takip ng mga puno, habang isinasaalang-alang ang taas ng lupa, dami ng gusali, at layo sa tubig.</li>
+          <li>Tukuyin ang mga lugar na may bahang nakita ng radar at kakaunti ang puno para sa karagdagang pagsusuri.</li>
         </ul>
       </div>
       <div>
@@ -241,13 +233,13 @@ const link =
         <ul data-en class="list-disc pl-5 space-y-1 text-sm">
           <li>Say trees cause or prevent a barangay flood. This is a pattern we measured, not a controlled test.</li>
           <li>Catch every flood. Radar under-sees water inside dense built-up cores, so figures are a lower bound.</li>
-          <li>Stand on one storm. It reads the July 2025 event, the most severe recent flood with clean radar.</li>
+          <li>Generalize the result to other storms. Only the July 2025 event was analyzed here.</li>
           <li>Resolve a single street. Below about 30 m, inundation is not independently visible.</li>
         </ul>
         <ul data-tl class="list-disc pl-5 space-y-1 text-sm">
           <li>Sabihing puno ang sanhi o lunas ng baha. Ugnayan ito, hindi eksperimento.</li>
           <li>Mahuli ang bawat baha. Hirap makita ng radar ang tubig sa siksik na lugar, kaya pinakamababang tantiya.</li>
-          <li>Umasa sa isang bagyo lamang. Binabasa nito ang baha ng Hulyo 2025, ang pinakamalubha kamakailan na may malinis na radar.</li>
+          <li>Sabihing pareho ang resulta sa ibang bagyo. Baha noong Hulyo 2025 lang ang sinuri rito.</li>
           <li>Suriin ang isang kalye. Sa ilalim ng mga 30 m, hindi nakikita nang malinaw ang baha.</li>
         </ul>
       </div>
@@ -259,23 +251,20 @@ const link =
     <h2 class="font-display text-2xl text-ink-900 mt-8 mb-3" data-en>Data and method</h2>
     <h2 class="font-display text-2xl text-ink-900 mt-8 mb-3" data-tl>Datos at paraan</h2>
     <p data-en class="text-sm mb-3">
-      Flooding is measured from Sentinel-1 radar: we compare 2025-07-23 against a dry May to June baseline and flag the
-      ground that turned to standing water, leaving out rivers, the bay, and steep slopes. We then compare flooding
-      against tree cover and the main flood causes (how low the ground sits and its drainage, how built-up it is, and
-      how close it is to water) and measure how much each one matters. We ran the check two ways and confirmed nearby
-      barangays did not skew the result. Low ground comes from MERIT Hydro, built-up share from Dynamic World, water
-      from JRC Global Surface Water.
+      We compared the 2025-07-23 Sentinel-1 radar image with a dry May to June reference to detect standing water,
+      excluding permanent water and steep slopes. We compared the detected inundation with tree cover, terrain,
+      built-up share, and distance to water. This measures associations, not causes. Terrain data comes from
+      MERIT Hydro, built-up share from Dynamic World, and surface water from JRC Global Surface Water.
       Per-barangay figures: <a href="https://github.com/xmpuspus/leaves-ph/blob/main/data/flood/flood_canopy_barangay.csv" class={link}>flood_canopy_barangay.csv</a>.
       Map polygons: <a href="/data/flood_canopy_barangay.geojson" class={link}>flood_canopy_barangay.geojson</a>. Both
       regenerable with <code>make compute-flood</code>. CC-BY-4.0.
     </p>
     <p data-tl class="text-sm mb-3">
-      Sinusukat ang baha mula sa Sentinel-1 radar: inihahambing ang 2025-07-23 sa tuyong baseline noong Mayo hanggang
-      Hunyo at tinutukoy ang lupang naging nakatayong tubig, hindi kasama ang ilog, look, at matarik na lupa.
-      Inihahambing namin ang baha sa puno at sa pangunahing sanhi ng baha (gaano kababa ang lupa at drainage, gaano
-      kasiksik, at gaano kalapit sa tubig) at sinusukat kung gaano kahalaga ang bawat isa. Sinuri namin ito sa dalawang
-      paraan at tiniyak na hindi ito nililihis ng magkakalapit na barangay. Ang mababang lupa ay mula sa MERIT Hydro,
-      dami ng gusali sa Dynamic World, tubig sa JRC Global Surface Water.
+      Inihambing namin ang Sentinel-1 radar noong 2025-07-23 sa tuyong sanggunian noong Mayo hanggang Hunyo para
+      makita ang nakatayong tubig, hindi kasama ang permanenteng tubig at matatarik na dalisdis. Inihambing ang
+      nakitang baha sa takip ng mga puno, taas ng lupa, dami ng gusali, at layo sa tubig. Ugnayan ang sinusukat
+      dito, hindi sanhi. Ang datos ng lupa ay mula sa MERIT Hydro, ang dami ng gusali sa Dynamic World, at ang
+      tubig sa JRC Global Surface Water.
       Datos kada barangay: <a href="https://github.com/xmpuspus/leaves-ph/blob/main/data/flood/flood_canopy_barangay.csv" class={link}>flood_canopy_barangay.csv</a>.
       Polygon ng mapa: <a href="/data/flood_canopy_barangay.geojson" class={link}>flood_canopy_barangay.geojson</a>.
       Mabubuo muli gamit ang <code>make compute-flood</code>. CC-BY-4.0.
@@ -394,23 +383,20 @@ const link =
     const verdict = document.getElementById("hl-verdict");
     if (verdict)
       verdict.textContent = tl
-        ? "Mababang lupa at semento ang nagpapabaha, hindi ang kawalan ng puno."
-        : "Low ground and concrete flood a barangay, not a lack of trees.";
+        ? "Walang malinaw na ugnayan ang takip ng mga puno sa bahang nakita ng radar."
+        : "No clear link between tree cover and the flooding radar saw.";
     const en = document.getElementById("hl-sentence-en");
     const tlEl = document.getElementById("hl-sentence-tl");
     if (en)
       en.textContent =
-        `We checked all ${summary.n_barangays} Metro Manila barangays against the big July 2025 flood. The ones with fewer ` +
-        `trees did not flood more. If anything the greener ones looked a little wetter, but only because radar sees water in ` +
-        `open spaces and misses it between buildings. Once you account for low ground and how paved-over a barangay is, tree ` +
-        `cover barely changes the flooding. What floods a barangay is low ground and concrete, not how many trees it has.`;
+        `We compared ${summary.n_barangays} Metro Manila barangays during the July 2025 flood. After taking terrain, ` +
+        `built-up share, and distance to water into account, tree cover had no clear link to the flooding radar detected. ` +
+        `This does not tell us whether trees reduce flooding. Radar can miss water between buildings.`;
     if (tlEl)
       tlEl.textContent =
-        `Sinuri namin ang lahat ng ${summary.n_barangays} barangay sa Metro Manila laban sa malaking baha noong Hulyo 2025. ` +
-        `Ang mga may kakaunting puno ay hindi mas binaha. Kung tutuusin mukhang mas basa pa ang mas luntian, ngunit dahil lang ` +
-        `nakikita ng radar ang tubig sa bukas na lugar at hindi sa pagitan ng mga gusali. Kapag isinaalang-alang ang mababang ` +
-        `lupa at kung gaano kasemento ang barangay, halos hindi binabago ng puno ang baha. Mababang lupa at semento ang ` +
-        `nagpapabaha, hindi ang dami ng puno.`;
+        `Inihambing namin ang ${summary.n_barangays} barangay sa Metro Manila noong baha ng Hulyo 2025. Nang isaalang-alang ` +
+        `ang taas ng lupa, dami ng gusali, at layo sa tubig, walang malinaw na ugnayan ang takip ng mga puno sa bahang nakita ` +
+        `ng radar. Hindi nito sinasabi kung nakababawas ng baha ang mga puno. Maaaring hindi makita ng radar ang baha sa pagitan ng mga gusali.`;
     const disc = document.getElementById("fl-disclaimer");
     if (disc) disc.textContent = summary.disclaimer;
   }
@@ -449,13 +435,13 @@ const link =
     const capTl = document.getElementById("beta-caption-tl");
     if (capEn)
       capEn.textContent =
-        "Longer bar, bigger effect on flooding. Built-up areas have the strongest link, but most of that is the radar " +
-        "missing water between buildings, not real safety. Tree cover's bar is so short it could be down to chance.";
+        "Longer bars show stronger links in the model, not bigger effects. The model linked built-up areas with less " +
+        "water detected by radar. Radar can miss flooding between buildings, so this is not evidence that those areas are safer.";
     if (capTl)
       capTl.textContent =
-        "Mas mahabang bar, mas malaking epekto sa baha. Pinakamalakas ang ugnayan ng mga siksik na lugar, ngunit halos " +
-        "lahat niyan ay dahil hindi nakikita ng radar ang tubig sa pagitan ng gusali, hindi tunay na kaligtasan. " +
-        "Napakaikli ng bar ng puno kaya maaaring tsamba lang.";
+        "Mas mahabang bar, mas malakas na ugnayan sa modelo, hindi mas malaking epekto. Mas kaunting tubig ang nakita " +
+        "ng radar sa mga lugar na mas maraming gusali. Maaaring hindi makita ang baha sa pagitan ng mga gusali, " +
+        "kaya hindi ito patunay na mas ligtas ang mga lugar na iyon.";
   }
 
   // ── stats strip ──────────────────────────────────────────────────────
@@ -469,20 +455,18 @@ const link =
     set("kpi-checked", String(summary.n_barangays));
     set("kpi-flooded", String(summary.n_observed_inundation));
     set("kpi-priority", String(summary.n_priority));
-    set("kpi-effect", tl ? "halos wala" : "almost none");
+    set("kpi-effect", tl ? "hindi malinaw" : "not clear");
 
     const capEn = document.getElementById("stats-caption-en");
     const capTl = document.getElementById("stats-caption-tl");
     if (capEn)
       capEn.textContent =
-        `Of the barangays the radar saw flood, ${summary.n_priority} also have few trees. Those are the places to fix ` +
-        `drainage and plant trees together. Tree cover on its own does almost nothing to the flooding once you account ` +
-        `for low ground and concrete.`;
+        `Of the barangays where radar detected flooding, ${summary.n_priority} also had low tree cover. The overlap ` +
+        `helps identify places to look more closely; it does not tell us what caused the flooding.`;
     if (capTl)
       capTl.textContent =
-        `Sa mga barangay na nakita ng radar na binaha, ${summary.n_priority} ang kulang din sa puno. Doon dapat sabay na ` +
-        `ayusin ang drainage at magtanim. Mag-isa, halos wala ang epekto ng puno sa baha kapag isinaalang-alang na ang ` +
-        `mababang lupa at semento.`;
+        `Sa mga barangay na may bahang nakita ang radar, ${summary.n_priority} ang kakaunti rin ang puno. Makakatulong ` +
+        `ang listahang ito sa mas malapitang pagsusuri; hindi nito tinutukoy ang sanhi ng baha.`;
   }
 
   // ── tables ───────────────────────────────────────────────────────────
@@ -526,8 +510,8 @@ const link =
     if (note)
       note.textContent =
         curLang() === "tl"
-          ? `${summary.n_priority} barangay na binaha at kulang sa puno. Pindutin ang hilera para sa mapa.`
-          : `${summary.n_priority} barangays both flood-exposed and tree-poor. Tap a row to find it on the map.`;
+          ? `${summary.n_priority} barangay na may bahang nakita ng radar at kakaunti ang puno. Pindutin ang hilera para sa mapa.`
+          : `${summary.n_priority} barangays with radar-detected flooding and low tree cover. Tap a row to find it on the map.`;
   }
 
   function renderDynamic() {
@@ -544,7 +528,7 @@ const link =
 
   function popupHTML(p: Props): string {
     const tl = curLang() === "tl";
-    const floodLbl = tl ? "ng barangay na binaha" : "of barangay flooded";
+    const floodLbl = tl ? "ng barangay na may bahang nakita ng radar" : "of barangay with radar-detected flooding";
     const canopyLbl = tl ? "canopy" : "tree canopy";
     const handLbl = tl ? "taas sa daluyan" : "height above drainage";
     return `<div style="font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.55;color:#1a1a1a;padding:9px 11px;max-width:240px;">
