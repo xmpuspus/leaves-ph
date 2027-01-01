@@ -14,7 +14,7 @@ pyproj==3.7.0
 osm2geojson==0.3.2
 
 # ----- image / IO -----
-pillow==11.3.0
+pillow==13.0.0
 requests==2.32.5
 
 # ----- Google Earth Engine (Phase 2 data pull) -----
